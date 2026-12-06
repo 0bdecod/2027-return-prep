@@ -18,7 +18,11 @@ int read_line(char *buf, int size)
 
     char *newline = strchr(buf, '\n');
 
-    if (newline == NULL) {
+    if (newline != NULL) {
+        *newline = '\0';
+        return 1;
+    }
+
     int ch = getchar();
 
     if (ch == '\n') {
@@ -26,18 +30,13 @@ int read_line(char *buf, int size)
     }
 
     if (ch == EOF) {
-        return 0;
+        return ferror(stdin) ? 0 : 1;
     }
 
     while ((ch = getchar()) != '\n' && ch != EOF) {
     }
 
-    if (ch == EOF) {
-        return 0;
-    }
-
     return -1;
-    }
 }
 
 int main(void)
